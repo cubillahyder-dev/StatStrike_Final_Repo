@@ -72,9 +72,9 @@
           </div>
 
           <!-- Posts Feed -->
-          <div v-if="formattedPosts.length > 0" class="space-y-6">
+          <div v-if="posts.length > 0" class="space-y-6">
             <div
-              v-for="post in formattedPosts"
+              v-for="post in posts"
               :key="post.id"
               class="bg-gray-950 rounded-xl border border-gray-900 p-6"
             >
@@ -354,15 +354,6 @@ const submitPost = () => {
     },
   });
 };
-
-// Add a computed property to ensure image URLs are properly formatted
-const formattedPosts = computed(() => {
-  return props.posts.map(post => ({
-    ...post,
-    // Ensure image URL is properly formatted
-    image_url: post.image
-  }));
-});
 
 const toggleLike = (post) => {
   router.post(route('community.posts.like', post.id), {}, {

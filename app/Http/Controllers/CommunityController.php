@@ -31,7 +31,7 @@ class CommunityController extends Controller
                 return [
                     'id' => $post->id,
                     'content' => $post->content,
-                    'image' => $post->image ? Storage::url($post->image) : null,
+                    'image_url' => $post->image_url,
                     'created_at' => $post->created_at->diffForHumans(),
                     'user' => [
                         'id' => $post->user->id,
